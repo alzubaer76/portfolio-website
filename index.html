@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Al Zubaer Portfolio</title>
+<meta name="description" content="Al Zubaer, performance marketer and CTO of Commerce Crews. Facebook and Instagram ads, Pixel and Conversions API tracking, and GoHighLevel follow-up for businesses that need leads and sales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: report-style landing page. Split hero (copy left, campaign results panel right), then quiet sections on one ink-tinted ramp. One accent: ledger green, used for results and the primary moments only. */
+:root{
+  --bg:#f5f7fa; --card:#ffffff; --raised:#eceff4; --sunk:#e6eaf0;
+  --fg:#111827; --fg2:#4b5565; --muted:#646d80;
+  --line:rgba(17,24,39,.09); --line2:rgba(17,24,39,.16);
+  --accent:#1d6b4a; --accent-ink:#ffffff; --accent-soft:rgba(29,107,74,.09);
+  --btn-bg:#111827; --btn-fg:#ffffff;
+  --shadow:0 8px 24px rgba(17,24,39,.06), 0 1px 2px rgba(17,24,39,.05);
+  --sans:"IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0b0d14; --card:#11141c; --raised:#1a1e28; --sunk:#090b11;
+  --fg:#eef0f5; --fg2:#a3a9b8; --muted:#8a91a3;
+  --line:rgba(238,240,245,.08); --line2:rgba(238,240,245,.16);
+  --accent:#4cc38a; --accent-ink:#06130c; --accent-soft:rgba(76,195,138,.1);
+  --btn-bg:#eef0f5; --btn-fg:#0b0d14; --shadow:none; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0b0d14; --card:#11141c; --raised:#1a1e28; --sunk:#090b11;
+  --fg:#eef0f5; --fg2:#a3a9b8; --muted:#8a91a3;
+  --line:rgba(238,240,245,.08); --line2:rgba(238,240,245,.16);
+  --accent:#4cc38a; --accent-ink:#06130c; --accent-soft:rgba(76,195,138,.1);
+  --btn-bg:#eef0f5; --btn-fg:#0b0d14; --shadow:none; color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3,h4{margin:0;font-weight:500;text-wrap:balance}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+.num,.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+@media (max-width:600px){.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
+.icon{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:10px;border:1px solid transparent;font:500 15px/1 var(--sans);text-decoration:none;cursor:pointer;transition:background-color .15s var(--ease),border-color .15s var(--ease),color .15s var(--ease),transform .12s var(--ease)}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--btn-bg);color:var(--btn-fg);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.btn-primary:hover{background:color-mix(in srgb,var(--btn-bg) 86%,var(--bg))}
+.btn-secondary{background:var(--card);color:var(--fg);border-color:var(--line2)}
+.btn-secondary:hover{background:var(--raised)}
+.btn-sm{height:36px;padding:0 16px;font-size:14px;border-radius:8px}
+.link{color:var(--fg2);text-decoration:none;transition:color .15s var(--ease)}
+.link:hover{color:var(--fg)}
+
+/* Header */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid var(--line)}
+.header .wrap{display:flex;align-items:center;gap:24px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:16px;letter-spacing:0}
+.logo-mark{width:28px;height:28px;border-radius:7px;background:var(--fg);color:var(--bg);display:grid;place-items:center;font:600 12px/1 var(--mono)}
+.logo small{display:block;font:400 12px/1.2 var(--sans);color:var(--muted)}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{padding:8px 12px;border-radius:8px;font-size:14px;color:var(--fg2);text-decoration:none;transition:color .15s var(--ease),background-color .15s var(--ease)}
+.nav a:hover{color:var(--fg);background:var(--raised)}
+.menu{display:none;margin-left:auto}
+.menu summary{list-style:none;cursor:pointer;display:grid;place-items:center;width:40px;height:40px;border-radius:8px;border:1px solid var(--line2);background:var(--card)}
+.menu summary::-webkit-details-marker{display:none}
+.menu-panel{position:absolute;left:0;right:0;top:64px;background:var(--card);border-bottom:1px solid var(--line);padding:8px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px));display:grid;gap:2px}
+.menu-panel a{padding:10px 8px;border-radius:8px;text-decoration:none;color:var(--fg)}
+.menu-panel a:hover{background:var(--raised)}
+@media (max-width:900px){.nav,.header .btn{display:none}.menu{display:block}}
+
+/* Hero */
+.hero{padding-block:80px 96px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:center}
+.eyebrow{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--fg2)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+.hero h1{margin-top:20px;font-size:56px;line-height:1.05;letter-spacing:-.03em}
+.hero .sub{margin-top:24px;font-size:18px;line-height:1.6;color:var(--fg2);max-width:34rem}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line);font-size:14px;color:var(--fg2)}
+.facts b{font-weight:500;color:var(--fg)}
+.enter{animation:rise .5s var(--ease) both}
+.enter:nth-child(2){animation-delay:.06s}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* Results panel (hero moment) */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.panel-head h2{font-size:15px}
+.panel-head span{font:400 12px/1 var(--mono);color:var(--muted)}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{font:400 12px/16px var(--sans);color:var(--muted);text-align:left;padding:12px 20px;border-bottom:1px solid var(--line)}
+.tbl td{padding:14px 20px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .r{text-align:right}
+.tbl td.r{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.tbl .who{font-weight:500}
+.tbl .obj{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.cpr{color:var(--accent);font-weight:500}
+.growth{display:grid;grid-template-columns:auto 1fr;gap:20px;padding:20px;border-top:1px solid var(--line);background:var(--sunk)}
+.growth h3{font-size:14px}
+.growth p{font-size:13px;color:var(--muted);margin-top:4px}
+.bars{display:grid;gap:8px;align-content:center}
+.bar{display:grid;grid-template-columns:72px 1fr 64px;align-items:center;gap:12px;font-size:12px;color:var(--muted)}
+.bar i{display:block;height:10px;border-radius:3px;background:var(--line2)}
+.bar.after i{background:var(--accent)}
+.bar b{font:500 12px/1 var(--mono);color:var(--fg);text-align:right}
+.panel-foot{display:flex;justify-content:space-between;gap:12px;padding:12px 20px;border-top:1px solid var(--line);font-size:13px;color:var(--fg2)}
+.panel-foot .num{color:var(--fg)}
+
+/* Sections */
+section.block{padding-block:96px;border-top:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end;margin-bottom:48px}
+.label{font-size:14px;color:var(--accent);font-weight:500;margin-bottom:12px}
+.sec-head h2{font-size:36px;line-height:1.15;letter-spacing:-.02em}
+.sec-head p{color:var(--fg2);font-size:16px;max-width:34rem}
+
+/* About */
+.about{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:64px}
+.about .copy{display:grid;gap:16px;color:var(--fg2);font-size:16px;max-width:38rem}
+.about .copy p:first-child{color:var(--fg);font-size:20px;line-height:1.5}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;align-self:start}
+.stat{background:var(--card);padding:24px}
+.stat .num{font-size:32px;line-height:1;font-weight:500;letter-spacing:-.01em}
+.stat p{margin-top:8px;font-size:14px;color:var(--fg2)}
+
+/* Services */
+.services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:grid;gap:16px;align-content:start}
+.svc-top{display:flex;align-items:center;gap:10px;color:var(--muted)}
+.svc h3{font-size:20px;color:var(--fg)}
+.svc p{color:var(--fg2)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:13px;color:var(--fg2);background:var(--raised);border-radius:6px;padding:4px 10px}
+
+/* Work */
+.cases{display:grid;gap:16px}
+.case{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.case-main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;padding:32px}
+.case-meta{font-size:13px;color:var(--muted)}
+.case h3{font-size:24px;line-height:1.25;margin-top:8px;letter-spacing:-.01em}
+.case .lede{margin-top:12px;color:var(--fg2)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;align-self:start}
+.kpi{background:var(--card);padding:16px}
+.kpi .num{font-size:22px;font-weight:500;line-height:1.1}
+.kpi .num.acc{color:var(--accent)}
+.kpi p{font-size:13px;color:var(--fg2);margin-top:6px;line-height:1.4}
+.case details{border-top:1px solid var(--line)}
+.case summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 32px;font-weight:500;font-size:14px;transition:background-color .15s var(--ease)}
+.case summary::-webkit-details-marker{display:none}
+.case summary:hover{background:var(--raised)}
+.case summary .icon{transition:transform .2s var(--ease)}
+.case details[open] summary .icon{transform:rotate(180deg)}
+.case-body{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;padding:8px 32px 32px}
+.case-body h4{font-size:14px;margin-bottom:8px}
+.case-body p,.case-body li{color:var(--fg2);font-size:14px}
+.case-body ol{margin:0;padding-left:18px;display:grid;gap:8px}
+.case-body li b{color:var(--fg);font-weight:500}
+.quote{grid-column:1/-1;border-left:2px solid var(--accent);padding:4px 0 4px 16px;color:var(--fg);font-size:16px}
+.quote span{display:block;font-size:13px;color:var(--muted);margin-top:6px}
+.more-work{margin-top:24px;display:flex;align-items:center;gap:8px;font-size:14px}
+
+/* Pricing */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:20px}
+.plan.pop{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.plan-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.plan h3{font-size:18px}
+.plan .badge{font-size:12px;color:var(--accent);font-weight:500}
+.plan .meta{font:400 12px/1 var(--mono);color:var(--muted)}
+.price{display:flex;align-items:baseline;gap:6px}
+.price .num{font-size:36px;font-weight:500;letter-spacing:-.02em}
+.price span{color:var(--muted);font-size:14px}
+.plan .for{color:var(--fg2);font-size:14px}
+.incl{display:grid;gap:10px;font-size:14px;flex:1}
+.incl li{display:grid;grid-template-columns:16px 1fr;gap:10px;color:var(--fg2)}
+.incl li .icon{margin-top:3px;color:var(--accent)}
+.incl li.first{color:var(--fg);font-weight:500}
+.plan .btn{justify-content:center}
+.note{margin-top:20px;font-size:14px;color:var(--muted)}
+
+/* Reviews */
+.reviews-bar{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:24px}
+.arrows{display:flex;gap:8px}
+.arrows button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line2);background:var(--card);color:var(--fg);display:grid;place-items:center;cursor:pointer;transition:background-color .15s var(--ease)}
+.arrows button:hover{background:var(--raised)}
+.reviews{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(300px,calc((100% - 32px)/3));gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
+.review{scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:16px}
+.stars{display:flex;align-items:center;gap:8px;font:500 13px/1 var(--mono);color:var(--fg)}
+.stars svg{width:72px;height:12px;color:var(--accent)}
+.review blockquote{margin:0;font-size:16px;line-height:1.55;flex:1}
+.review footer{font-size:13px;color:var(--muted)}
+.review footer b{display:block;color:var(--fg2);font-weight:500}
+
+/* Clients */
+.clients-h{font-size:14px;color:var(--fg2);margin-bottom:16px}
+.clients{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.client{background:var(--card);padding:20px}
+.client b{font-weight:500;display:block}
+.client span{font-size:13px;color:var(--muted)}
+
+/* Contact */
+.contact{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:start}
+.contact h2{font-size:40px;line-height:1.1;letter-spacing:-.02em}
+.contact .intro{margin-top:16px;color:var(--fg2);font-size:16px;max-width:30rem}
+.reach{margin-top:32px;display:grid;gap:12px}
+.reach li{display:flex;align-items:center;gap:10px;font-size:15px}
+.reach .icon{color:var(--muted)}
+.copy-btn{margin-left:4px;font:400 12px/1 var(--sans);color:var(--muted);background:none;border:1px solid var(--line2);border-radius:6px;padding:4px 8px;cursor:pointer}
+.copy-btn:hover{color:var(--fg)}
+.avail{margin-top:32px;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--fg2)}
+.form{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.form-head{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;border-bottom:1px solid var(--line);font-size:14px;color:var(--fg2)}
+.steps{display:flex;gap:4px}
+.steps i{width:24px;height:4px;border-radius:2px;background:var(--line2)}
+.steps i.on{background:var(--accent)}
+.form-body{padding:24px;display:grid;gap:20px}
+.form-body h3{font-size:20px}
+.form-body .hint{font-size:14px;color:var(--fg2);margin-top:4px}
+.picked{font-size:13px;color:var(--fg2);background:var(--accent-soft);border-radius:8px;padding:8px 12px}
+.picked b{color:var(--fg);font-weight:500}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.choice{position:relative}
+.choice input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.choice span{display:flex;align-items:center;min-height:44px;padding:10px 14px;border:1px solid var(--line2);border-radius:10px;font-size:14px;transition:border-color .15s var(--ease),background-color .15s var(--ease)}
+.choice input:checked+span{border-color:var(--accent);background:var(--accent-soft);color:var(--fg)}
+.choice input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.field{display:grid;gap:6px}
+.field label{font-size:14px;color:var(--fg2)}
+.field input,.field textarea{width:100%;font:400 15px/1.4 var(--sans);color:var(--fg);background:var(--bg);border:1px solid var(--line2);border-radius:10px;padding:11px 14px;transition:border-color .15s var(--ease)}
+.field textarea{min-height:88px;resize:vertical}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--accent)}
+.err{font-size:13px;color:#c2410c}
+.form-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 24px;border-top:1px solid var(--line)}
+.form-foot small{font-size:13px;color:var(--muted)}
+
+/* Footer */
+.footer{border-top:1px solid var(--line);padding-block:48px}
+.footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
+.footer h4{font-size:14px;margin-bottom:12px}
+.footer ul{display:grid;gap:8px;font-size:14px}
+.footer .fine{grid-column:1/-1;padding-top:24px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.footer .bio{color:var(--fg2);font-size:14px;max-width:26rem;margin-top:12px}
+
+/* Responsive */
+@media (max-width:1000px){
+  .hero .wrap,.about,.contact,.sec-head,.case-main{grid-template-columns:1fr;gap:40px}
+  .plans{grid-template-columns:1fr}
+  .clients{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .case-body{grid-template-columns:1fr}
+  .reviews{grid-auto-columns:minmax(280px,80%)}
+}
+@media (max-width:600px){
+  .hero{padding-block:48px 64px}
+  .hero h1{font-size:38px}
+  .hero .sub{font-size:17px}
+  section.block{padding-block:64px}
+  .sec-head h2,.contact h2{font-size:30px}
+  .services,.choices{grid-template-columns:1fr}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .case-main{padding:24px}
+  .case summary{padding:16px 24px}
+  .case-body{padding:8px 24px 24px}
+  .tbl th,.tbl td{padding-left:14px;padding-right:14px}
+  .tbl .hide-sm{display:none}
+  .growth{grid-template-columns:1fr}
+  .footer .wrap{grid-template-columns:1fr 1fr}
+  .footer .wrap>div:first-child{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-flow" viewBox="0 0 24 24"><rect x="3" y="4" width="6" height="6" rx="1.5"/><rect x="15" y="14" width="6" height="6" rx="1.5"/><path d="M9 7h4a3 3 0 0 1 3 3v4"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4-2.5z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></symbol>
+</svg>
+
+<header class="header">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Al Zubaer, home">
+      <span class="logo-mark" aria-hidden="true">AZ</span>
+      <span>Al Zubaer<small>Commerce Crews</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#about">About</a><a href="#services">Services</a><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#reviews">Reviews</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="#contact">Contact</a>
+    <details class="menu">
+      <summary aria-label="Open menu"><svg class="icon"><use href="#i-menu"/></svg></summary>
+      <div class="menu-panel">
+        <a href="#about">About</a><a href="#services">Services</a><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a>
+      </div>
+    </details>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="enter">
+      <p class="eyebrow"><span class="dot"></span>Performance marketer, CTO of Commerce Crews</p>
+      <h1>Facebook and Instagram ads, with the follow-up built in</h1>
+      <p class="sub">I'm Al Zubaer. I run your Meta campaigns, set up Pixel and Conversions API tracking, and connect every lead to GoHighLevel so it gets an answer before it goes cold.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#contact">Plan my campaign <svg class="icon"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-secondary" href="#work">See case studies</a>
+      </div>
+      <p class="facts"><span><b>5+ years</b> running Meta ads</span><span><b>Clients in 7 countries</b></span><span><b>5.0</b> on every Upwork review</span></p>
+    </div>
+
+    <div class="panel enter" aria-label="Results from recent campaigns">
+      <div class="panel-head"><h2>Recent campaign results</h2><span>Meta Ads Manager</span></div>
+      <table class="tbl">
+        <thead><tr><th>Client</th><th class="r">Results</th><th class="r">Cost per result</th><th class="r hide-sm">Market</th></tr></thead>
+        <tbody>
+          <tr><td><span class="who">Eco Fresh</span><span class="obj">Website purchases</span></td><td class="r">963</td><td class="r cpr">$1.93</td><td class="r hide-sm">BD</td></tr>
+          <tr><td><span class="who">Lisbon Institute of Languages</span><span class="obj">WhatsApp clicks</span></td><td class="r">1,233</td><td class="r cpr">$0.10</td><td class="r hide-sm">PT</td></tr>
+          <tr><td><span class="who">Mein Dokan</span><span class="obj">WhatsApp clicks</span></td><td class="r">690</td><td class="r cpr">€0.14</td><td class="r hide-sm">DE</td></tr>
+        </tbody>
+      </table>
+      <div class="growth">
+        <div><h3>Mein Dokan page views</h3><p>First month vs. 30 days of ads and content</p></div>
+        <div class="bars">
+          <div class="bar"><span>Before</span><i style="width:3.9%"></i><b>4,752</b></div>
+          <div class="bar after"><span>After</span><i style="width:100%"></i><b>121.7K</b></div>
+        </div>
+      </div>
+      <div class="panel-foot"><span>Mein Dokan sales in 30 days</span><span><span class="num">€1,618</span> at <span class="num">9.45%</span> marketing cost</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="label">About</p><h2>Ad budget in, leads and sales out, with a report every week</h2></div>
+    </div>
+    <div class="about">
+      <div class="copy">
+        <p>I'm a performance marketer focused on Facebook and Instagram ads. As CTO of Commerce Crews I run campaigns for brands in seven countries, from Bangladesh and Germany to Canada and the UK.</p>
+        <p>I don't stop at launching ads. I build the system behind them: accurate Pixel and Conversions API tracking, funnels that convert, and GoHighLevel automations that follow up with every lead, so no enquiry slips through.</p>
+        <p>Every project starts with your business, your offer and your customers. Then I test, measure and scale what works, and send a clear weekly report so you always know where the budget went and what happens next.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="num">5+</div><p>Years running Meta ads</p></div>
+        <div class="stat"><div class="num">7</div><p>Countries with active clients</p></div>
+        <div class="stat"><div class="num">963</div><p>Purchases in one Eco Fresh campaign</p></div>
+        <div class="stat"><div class="num">807.8K</div><p>Views for Lisbon Institute of Languages in 90 days</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="label">Services</p><h2>Everything between the ad and the booked call</h2></div>
+      <p>Most clients start with ads, then add tracking and automation once leads are coming in. Each service links to the package that includes it.</p>
+    </div>
+    <div class="services">
+      <article class="svc">
+        <div class="svc-top"><svg class="icon"><use href="#i-target"/></svg><span>Meta Ads</span></div>
+        <h3>Facebook and Instagram ads</h3>
+        <p>Campaigns built around one goal, whether that is purchases, leads or WhatsApp conversations, then tested and scaled daily.</p>
+        <div class="tags"><span class="tag">Lead generation</span><span class="tag">Sales campaigns</span><span class="tag">Retargeting</span></div>
+      </article>
+      <article class="svc">
+        <div class="svc-top"><svg class="icon"><use href="#i-flow"/></svg><span>GoHighLevel</span></div>
+        <h3>CRM and follow-up automation</h3>
+        <p>Every lead lands in a pipeline and gets an SMS or email reply automatically, with reminders until the call is booked.</p>
+        <div class="tags"><span class="tag">CRM pipelines</span><span class="tag">SMS and email follow-up</span><span class="tag">Booking calendars</span></div>
+      </article>
+      <article class="svc">
+        <div class="svc-top"><svg class="icon"><use href="#i-film"/></svg><span>Creative</span></div>
+        <h3>Creative strategy and ad content</h3>
+        <p>New creatives every month, with hooks tested against each other so the budget moves to the ones that sell.</p>
+        <div class="tags"><span class="tag">UGC video ads</span><span class="tag">Hook testing</span><span class="tag">Carousel and static</span></div>
+      </article>
+      <article class="svc">
+        <div class="svc-top"><svg class="icon"><use href="#i-chart"/></svg><span>Tracking</span></div>
+        <h3>Tracking and analytics</h3>
+        <p>Pixel, Conversions API, GA4 and Tag Manager set up so every sale and booking is counted and sent back to Meta.</p>
+        <div class="tags"><span class="tag">Pixel and CAPI</span><span class="tag">GA4 and GTM</span><span class="tag">Google Ads</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="label">Work</p><h2>Three case studies, with the numbers from Ads Manager</h2></div>
+      <p>Each project combined branding, content and Meta ads. Open a case study for the brief, what I did and the results.</p>
+    </div>
+    <div class="cases">
+
+      <article class="case" id="case-meindokan">
+        <div class="case-main">
+          <div>
+            <p class="case-meta">E-commerce · Germany · 30 days</p>
+            <h3>Mein Dokan: €1,618 in sales at 9.45% marketing cost</h3>
+            <p class="lede">An online Bangladeshi grocery store in Germany, new online with no visual identity. Branding, social content and a WhatsApp ad campaign for the Bangladeshi community.</p>
+          </div>
+          <div class="kpis">
+            <div class="kpi"><div class="num acc">€1,618</div><p>Sales in 30 days</p></div>
+            <div class="kpi"><div class="num">9.45%</div><p>Marketing cost of revenue</p></div>
+            <div class="kpi"><div class="num">690</div><p>WhatsApp clicks at €0.14</p></div>
+            <div class="kpi"><div class="num">121.7K</div><p>Page views, +2,471%</p></div>
+            <div class="kpi"><div class="num">5,008</div><p>Engagements, +1,978%</p></div>
+            <div class="kpi"><div class="num">411</div><p>New followers, +6,750%</p></div>
+          </div>
+        </div>
+        <details>
+          <summary>Read the case study <svg class="icon"><use href="#i-down"/></svg></summary>
+          <div class="case-body">
+            <div><h4>The challenge</h4><p>Mein Dokan brings Bangladeshi groceries to customers across Germany. In its first month online it had 4,752 page views and 8 new followers. The goal was a trustworthy brand and a steady flow of orders from social media on a small budget.</p></div>
+            <div><h4>What I did</h4><ol><li><b>Brand identity.</b> Logo applied across packaging, delivery bags, tote bags and signage.</li><li><b>Social content.</b> Bangla product posts with Euro pricing, offer tags and seasonal campaigns such as Ramadan, plus a new Facebook cover.</li><li><b>Meta ads.</b> A WhatsApp click campaign aimed at the Bangladeshi community in Germany, so customers order in a chat.</li></ol></div>
+            <div><h4>The results</h4><p>690 WhatsApp clicks at €0.14 each and €1,618 in sales within 30 days, with marketing at 9.45% of revenue. Page views grew from 4,752 to 121.7K.</p></div>
+            <p class="quote">Our social media work really improved our brand presence. Clean designs and consistent posting made a big difference.<span>Mein Dokan team</span></p>
+          </div>
+        </details>
+      </article>
+
+      <article class="case" id="case-lil">
+        <div class="case-main">
+          <div>
+            <p class="case-meta">Education · Portugal · 90 days</p>
+            <h3>Lisbon Institute of Languages: 807K views and 1,233 WhatsApp clicks</h3>
+            <p class="lede">A school teaching certified A1 and A2 Portuguese to newcomers. Branding, course posters, Reels and WhatsApp ads that let students enrol in a chat.</p>
+          </div>
+          <div class="kpis">
+            <div class="kpi"><div class="num acc">1,233</div><p>WhatsApp clicks</p></div>
+            <div class="kpi"><div class="num">$0.10</div><p>Average cost per click</p></div>
+            <div class="kpi"><div class="num">807.8K</div><p>Views, up from 1,628</p></div>
+            <div class="kpi"><div class="num">246K</div><p>3-second video views</p></div>
+            <div class="kpi"><div class="num">31.7K</div><p>1-minute video views</p></div>
+            <div class="kpi"><div class="num">12K</div><p>Facebook page followers</p></div>
+          </div>
+        </div>
+        <details>
+          <summary>Read the case study <svg class="icon"><use href="#i-down"/></svg></summary>
+          <div class="case-body">
+            <div><h4>The challenge</h4><p>The page had 1,628 views in a full month. The goal was a professional brand that reaches people who need Portuguese for residency, study or work, and turns that interest into course enquiries.</p></div>
+            <div><h4>What I did</h4><ol><li><b>Brand identity.</b> An academic look applied to signage, notebooks, books and business cards.</li><li><b>Posters and ads.</b> Course posters with clear benefits, such as nationality applications, the TVDE licence and jobs, plus batch schedules.</li><li><b>Page and Reels.</b> A new cover and a Reels push that drove 84.6% of views, 85.3% from non-followers.</li><li><b>Meta ads.</b> WhatsApp click campaigns in Portugal, as low as $0.07 per click.</li></ol></div>
+            <div><h4>The results</h4><p>Two WhatsApp campaigns brought 1,233 clicks for $121.52 in total. Views went from 1,628 in a month to 807,793 over the 90 days, from August 23 to November 20.</p></div>
+          </div>
+        </details>
+      </article>
+
+      <article class="case" id="case-ecofresh">
+        <div class="case-main">
+          <div>
+            <p class="case-meta">E-commerce · Bangladesh · Website purchases</p>
+            <h3>Eco Fresh: 963 website purchases at $1.93 each</h3>
+            <p class="lede">An organic grocery and wellness store with many product lines. One brand look, a message per product, and purchase campaigns tracked with the Pixel.</p>
+          </div>
+          <div class="kpis">
+            <div class="kpi"><div class="num acc">963</div><p>Purchases in one campaign</p></div>
+            <div class="kpi"><div class="num">$1.93</div><p>Cost per purchase at scale</p></div>
+            <div class="kpi"><div class="num">$1.22</div><p>Lowest cost per purchase</p></div>
+            <div class="kpi"><div class="num">3.27M</div><p>Page views in 90 days</p></div>
+            <div class="kpi"><div class="num">+99%</div><p>Views vs. previous 90 days</p></div>
+            <div class="kpi"><div class="num">5+</div><p>Product lines launched with ads</p></div>
+          </div>
+        </div>
+        <details>
+          <summary>Read the case study <svg class="icon"><use href="#i-down"/></svg></summary>
+          <div class="case-body">
+            <div><h4>The challenge</h4><p>Eco Fresh sells herbal teas, electrolyte drinks, collagen coffee and natural groceries across Bangladesh. Each product needed its own message under one trustworthy brand, and the goal was real purchases at a low cost, not likes.</p></div>
+            <div><h4>What I did</h4><ol><li><b>Brand identity.</b> A green and orange identity on tote bags, T-shirts, caps, mugs, shopping bags and the Facebook cover.</li><li><b>Product content.</b> Bangla creatives per product line, such as Rebound 100, Stomach Tea, Relax Calm Tea and Collagen Coffee, using problem and solution hooks, lifestyle scenes and reviews.</li><li><b>Meta ads.</b> Purchase campaigns with Pixel tracking, creatives tested per product, winners scaled.</li></ol></div>
+            <div><h4>The results</h4><p>Three purchase campaigns: 499 at $1.22, 436 at $1.24 and 963 at $1.93 per purchase. Page views reached 3,266,893 in 90 days, up 99%.</p></div>
+          </div>
+        </details>
+      </article>
+    </div>
+    <a class="more-work link" href="https://www.upwork.com/freelancers/~01c41090128eb96911" target="_blank" rel="noopener">More projects on my Upwork profile <svg class="icon"><use href="#i-arrow"/></svg></a>
+  </div>
+</section>
+
+<section class="block" id="pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="label">Pricing</p><h2>Three packages, priced before ad spend</h2></div>
+      <p>Start with a one-week test or go straight to a monthly plan. Every package includes reporting, and you keep full ownership of your ad account.</p>
+    </div>
+    <div class="plans">
+      <article class="plan">
+        <div class="plan-top"><h3>Basic</h3><span class="meta">7 days</span></div>
+        <div class="price"><span>From</span><span class="num">$99</span><span>/ week</span></div>
+        <p class="for">For new businesses that want to test Meta ads with a proper setup.</p>
+        <ul class="incl">
+          <li><svg class="icon"><use href="#i-check"/></svg>Facebook Page and Instagram audit and optimization</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>Meta Business Suite and ad account setup</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>Target audience research</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>1 campaign with 2 ad sets and 3 ad copies</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>7 days of daily monitoring and optimization</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>Final result report</li>
+        </ul>
+        <a class="btn btn-secondary" href="#contact" data-plan="Basic, from $99 / week">Start with Basic</a>
+      </article>
+      <article class="plan pop">
+        <div class="plan-top"><h3>Standard</h3><span class="badge">Most popular</span></div>
+        <div class="price"><span>From</span><span class="num">$399</span><span>/ 30 days</span></div>
+        <p class="for">For businesses that want steady sales or leads every month.</p>
+        <ul class="incl">
+          <li class="first"><svg class="icon"><use href="#i-check"/></svg>Everything in Basic</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>Up to 3 campaigns: awareness, sales or leads, retargeting</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>Lookalike and retargeting audiences</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>8 new creatives tested each month</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>Meta Pixel and Conversions API setup</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>Weekly reports and a monthly strategy call</li>
+        </ul>
+        <a class="btn btn-primary" href="#contact" data-plan="Standard, from $399 / 30 days">Start with Standard</a>
+      </article>
+      <article class="plan">
+        <div class="plan-top"><h3>Premium</h3><span class="meta">30 days</span></div>
+        <div class="price"><span>From</span><span class="num">$749</span><span>/ 30 days</span></div>
+        <p class="for">For businesses that want ads plus automatic follow-up, so no lead is lost.</p>
+        <ul class="incl">
+          <li class="first"><svg class="icon"><use href="#i-check"/></svg>Everything in Standard</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>GoHighLevel CRM with lead pipeline, lead forms and landing page connected</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>Automatic SMS and email follow-up, missed-call text back, reminders</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>Booking calendar setup</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>Bookings and sales sent back to Meta through CAPI</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>GA4 and Google Tag Manager setup</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>Priority support and a strategy call every 2 weeks</li>
+        </ul>
+        <a class="btn btn-secondary" href="#contact" data-plan="Premium, from $749 / 30 days">Start with Premium</a>
+      </article>
+    </div>
+    <p class="note">Ad spend is not included. Above $3,000 a month in ad spend, a 10% management fee applies to the amount over $3,000.</p>
+  </div>
+</section>
+
+<section class="block" id="reviews">
+  <div class="wrap">
+    <div class="reviews-bar">
+      <div><p class="label">Reviews</p><h2 style="font-size:36px;line-height:1.15;letter-spacing:-.02em">What Upwork clients say</h2></div>
+      <div class="arrows"><button type="button" id="rv-prev" aria-label="Previous reviews"><svg class="icon"><use href="#i-left"/></svg></button><button type="button" id="rv-next" aria-label="Next reviews"><svg class="icon"><use href="#i-right"/></svg></button></div>
+    </div>
+    <div class="reviews" id="reviews-track">
+      <article class="review"><div class="stars"><svg viewBox="0 0 120 20" fill="currentColor"><use href="#i-star" width="20" height="20"/><use href="#i-star" x="25" width="20" height="20"/><use href="#i-star" x="50" width="20" height="20"/><use href="#i-star" x="75" width="20" height="20"/><use href="#i-star" x="100" width="20" height="20"/></svg>5.0</div><blockquote>Very, very, very, very communicative. Every day to try to get changes made in a fast changing world to adapt.</blockquote><footer><b>Facebook and Instagram ads</b>Verified Upwork client · Jul 2026</footer></article>
+      <article class="review"><div class="stars"><svg viewBox="0 0 120 20" fill="currentColor"><use href="#i-star" width="20" height="20"/><use href="#i-star" x="25" width="20" height="20"/><use href="#i-star" x="50" width="20" height="20"/><use href="#i-star" x="75" width="20" height="20"/><use href="#i-star" x="100" width="20" height="20"/></svg>5.0</div><blockquote>Did a great job managing our social media and helping increase engagement. Very proactive, detail-oriented, and easy to collaborate with. Would gladly work together again.</blockquote><footer><b>Social media for a kids event and soccer recruitment</b>Verified Upwork client · Apr 2026</footer></article>
+      <article class="review"><div class="stars"><svg viewBox="0 0 120 20" fill="currentColor"><use href="#i-star" width="20" height="20"/><use href="#i-star" x="25" width="20" height="20"/><use href="#i-star" x="50" width="20" height="20"/><use href="#i-star" x="75" width="20" height="20"/><use href="#i-star" x="100" width="20" height="20"/></svg>5.0</div><blockquote>Did an amazing job and helped find great solutions!</blockquote><footer><b>Social media for a kids event</b>Verified Upwork client · May 2026</footer></article>
+      <article class="review"><div class="stars"><svg viewBox="0 0 120 20" fill="currentColor"><use href="#i-star" width="20" height="20"/><use href="#i-star" x="25" width="20" height="20"/><use href="#i-star" x="50" width="20" height="20"/><use href="#i-star" x="75" width="20" height="20"/><use href="#i-star" x="100" width="20" height="20"/></svg>5.0</div><blockquote>Zubaer did a great job and will definitely use his services again!</blockquote><footer><b>Social media for a kids event and soccer recruitment</b>Verified Upwork client · May 2026</footer></article>
+      <article class="review"><div class="stars"><svg viewBox="0 0 120 20" fill="currentColor"><use href="#i-star" width="20" height="20"/><use href="#i-star" x="25" width="20" height="20"/><use href="#i-star" x="50" width="20" height="20"/><use href="#i-star" x="75" width="20" height="20"/><use href="#i-star" x="100" width="20" height="20"/></svg>5.0</div><blockquote>Great!</blockquote><footer><b>TikTok ads consultation</b>Verified Upwork client · May 2026</footer></article>
+    </div>
+
+    <div style="margin-top:64px">
+      <p class="clients-h">Brands I have worked with, in 7 countries</p>
+      <div class="clients">
+        <div class="client"><b>Advance Training Academy</b><span>Education · UK</span></div>
+        <div class="client"><b>Capital Soccer Club</b><span>Sports · USA</span></div>
+        <div class="client"><b>Fly Venture BD</b><span>Travel · Bangladesh</span></div>
+        <div class="client"><b>ICAN Education</b><span>Tutoring · Canada</span></div>
+        <div class="client"><b>Lisbon Institute of Languages</b><span>Education · Portugal</span></div>
+        <div class="client"><b>MyRateWise</b><span>Insurance · Texas, USA</span></div>
+        <div class="client"><b>ORBIS</b><span>Mortgage brokerage · Morocco</span></div>
+        <div class="client"><b>Snapvision Studio</b><span>Photo and video · London, UK</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="contact">
+  <div class="wrap contact">
+    <div>
+      <p class="label">Contact</p>
+      <h2>Tell me about your business and your budget</h2>
+      <p class="intro">Answer three short questions and your message opens in WhatsApp, ready to send. I usually reply within a few hours.</p>
+      <ul class="reach">
+        <li><svg class="icon"><use href="#i-chat"/></svg><a class="link" href="https://wa.me/8801760140939" target="_blank" rel="noopener">+880 1760 140939</a><span style="color:var(--muted);font-size:13px">WhatsApp</span></li>
+        <li><svg class="icon"><use href="#i-mail"/></svg><a class="link" href="mailto:alzubaer76@gmail.com">alzubaer76@gmail.com</a><button type="button" class="copy-btn" data-copy="alzubaer76@gmail.com">Copy</button></li>
+        <li><svg class="icon"><use href="#i-pin"/></svg><span style="color:var(--fg2)">Mirpur, Dhaka, Bangladesh · GMT+6</span></li>
+      </ul>
+      <p class="avail"><span class="dot"></span>Available for new projects</p>
+    </div>
+
+    <form class="form" id="lead-form" novalidate>
+      <div class="form-head"><span id="step-label">Step 1 of 3</span><span class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i></span></div>
+
+      <div class="form-body" data-step="1">
+        <p class="picked" id="picked" hidden>Selected package: <b id="picked-name"></b></p>
+        <div><h3>What do you need help with?</h3><p class="hint">Pick one or more</p></div>
+        <div class="choices">
+          <label class="choice"><input type="checkbox" name="need" value="Facebook and Instagram ads" id="n1"><span>Facebook and Instagram ads</span></label>
+          <label class="choice"><input type="checkbox" name="need" value="GoHighLevel CRM and automation" id="n2"><span>GoHighLevel CRM and automation</span></label>
+          <label class="choice"><input type="checkbox" name="need" value="Creative and ad content" id="n3"><span>Creative and ad content</span></label>
+          <label class="choice"><input type="checkbox" name="need" value="Pixel, CAPI and tracking" id="n4"><span>Pixel, CAPI and tracking</span></label>
+        </div>
+        <div class="field"><label for="need-other">Something else</label><input id="need-other" type="text" placeholder="Describe the service you need"></div>
+        <p class="err" id="err1" hidden>Choose at least one option or describe what you need</p>
+      </div>
+
+      <div class="form-body" data-step="2" hidden>
+        <div><h3>What is your monthly ad budget?</h3><p class="hint">This helps me suggest the right plan</p></div>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="budget" value="Under $500" id="b1"><span>Under $500</span></label>
+          <label class="choice"><input type="radio" name="budget" value="$500 to $1,500" id="b2"><span>$500 to $1,500</span></label>
+          <label class="choice"><input type="radio" name="budget" value="$1,500 to $3,000" id="b3"><span>$1,500 to $3,000</span></label>
+          <label class="choice"><input type="radio" name="budget" value="Over $3,000" id="b4"><span>Over $3,000</span></label>
+        </div>
+        <div class="field"><label for="budget-other">Or type your budget</label><input id="budget-other" type="text" placeholder="For example $1,200 or 80,000 BDT"></div>
+        <p class="err" id="err2" hidden>Choose a range or type your budget</p>
+      </div>
+
+      <div class="form-body" data-step="3" hidden>
+        <div><h3>Where can I reach you?</h3></div>
+        <div class="field"><label for="f-name">Your name</label><input id="f-name" type="text" autocomplete="name"></div>
+        <div class="field"><label for="f-contact">Email or WhatsApp number</label><input id="f-contact" type="text" autocomplete="email"></div>
+        <div class="field"><label for="f-biz">About your business (optional)</label><textarea id="f-biz"></textarea></div>
+        <p class="err" id="err3" hidden>Add your name and a valid email or phone number</p>
+      </div>
+
+      <div class="form-body" data-step="4" hidden>
+        <div><h3 id="thanks">Thanks</h3><p class="hint">Your message is ready. Open WhatsApp and press send.</p></div>
+        <a class="btn btn-primary" id="wa-link" href="https://wa.me/8801760140939" target="_blank" rel="noopener" style="justify-self:start"><svg class="icon"><use href="#i-chat"/></svg>Open WhatsApp chat</a>
+        <p class="hint">Prefer email? Write to <span style="color:var(--fg)">alzubaer76@gmail.com</span></p>
+      </div>
+
+      <div class="form-foot">
+        <button type="button" class="btn btn-secondary btn-sm" id="back" hidden>Back</button>
+        <small id="foot-note">Replies within a few hours, Dhaka time</small>
+        <button type="submit" class="btn btn-primary btn-sm" id="next">Next <svg class="icon"><use href="#i-arrow"/></svg></button>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true">AZ</span><span>Al Zubaer<small>CTO, Commerce Crews</small></span></a>
+      <p class="bio">Meta ads, tracking and GoHighLevel follow-up for businesses that need leads and sales.</p>
+    </div>
+    <div><h4>Pages</h4><ul><li><a class="link" href="#about">About</a></li><li><a class="link" href="#services">Services</a></li><li><a class="link" href="#work">Work</a></li><li><a class="link" href="#pricing">Pricing</a></li><li><a class="link" href="#contact">Contact</a></li></ul></div>
+    <div><h4>Elsewhere</h4><ul><li><a class="link" href="https://www.upwork.com/freelancers/~01c41090128eb96911" target="_blank" rel="noopener">Upwork</a></li><li><a class="link" href="https://www.facebook.com/alzubaerds" target="_blank" rel="noopener">Facebook</a></li><li><a class="link" href="https://www.instagram.com/alzubaerds/" target="_blank" rel="noopener">Instagram</a></li><li><a class="link" href="https://wa.me/8801760140939" target="_blank" rel="noopener">WhatsApp</a></li></ul></div>
+    <p class="fine"><span>© 2026 Al Zubaer. All rights reserved.</span><span>Mirpur, Dhaka, Bangladesh</span></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Close mobile menu after choosing a link
+  var menu=document.querySelector('.menu');
+  document.querySelectorAll('.menu-panel a').forEach(function(a){a.addEventListener('click',function(){menu.removeAttribute('open')})});
+
+  // Reviews arrows
+  var track=document.getElementById('reviews-track');
+  function step(dir){var card=track.querySelector('.review');var w=card?card.getBoundingClientRect().width+16:320;track.scrollBy({left:dir*w,behavior:'smooth'})}
+  document.getElementById('rv-prev').addEventListener('click',function(){step(-1)});
+  document.getElementById('rv-next').addEventListener('click',function(){step(1)});
+
+  // Copy email
+  document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
+    var t=b.getAttribute('data-copy');
+    try{navigator.clipboard.writeText(t).then(function(){b.textContent='Copied'},function(){b.textContent=t})}catch(e){b.textContent=t}
+    setTimeout(function(){b.textContent='Copy'},1800);
+  })});
+
+  // Lead form
+  var form=document.getElementById('lead-form'), cur=1, plan='';
+  var next=document.getElementById('next'), back=document.getElementById('back');
+  document.querySelectorAll('[data-plan]').forEach(function(a){a.addEventListener('click',function(){
+    plan=a.getAttribute('data-plan');
+    document.getElementById('picked-name').textContent=plan;
+    document.getElementById('picked').hidden=false;
+    var n1=document.getElementById('n1'); n1.checked=true;
+    if(/Premium/.test(plan)) document.getElementById('n2').checked=true;
+    if(/Standard|Premium/.test(plan)) document.getElementById('n4').checked=true;
+  })});
+  function show(n){
+    cur=n;
+    form.querySelectorAll('[data-step]').forEach(function(s){s.hidden=+s.dataset.step!==n});
+    var bars=form.querySelectorAll('.steps i');
+    bars.forEach(function(b,i){b.classList.toggle('on',i<Math.min(n,3))});
+    document.getElementById('step-label').textContent=n<4?'Step '+n+' of 3':'Ready to send';
+    back.hidden=n===1||n===4;
+    next.hidden=n===4;
+    document.getElementById('foot-note').hidden=n!==1&&n!==4;
+    next.firstChild.textContent=n===3?'Create message ':'Next ';
+  }
+  function needs(){var v=[].map.call(form.querySelectorAll('[name=need]:checked'),function(i){return i.value});var o=document.getElementById('need-other').value.trim();if(o)v.push(o);return v}
+  function budget(){var o=document.getElementById('budget-other').value.trim();if(o)return o;var r=form.querySelector('[name=budget]:checked');return r?r.value:''}
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(cur===1){var ok=needs().length>0;document.getElementById('err1').hidden=ok;if(ok)show(2);return}
+    if(cur===2){var ok2=!!budget();document.getElementById('err2').hidden=ok2;if(ok2)show(3);return}
+    if(cur===3){
+      var name=document.getElementById('f-name').value.trim(), c=document.getElementById('f-contact').value.trim();
+      var valid=name&&(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c)||/^\+?[\d\s()-]{7,}$/.test(c));
+      document.getElementById('err3').hidden=!!valid; if(!valid)return;
+      var biz=document.getElementById('f-biz').value.trim();
+      var msg='Hi Zubaer, I\'m '+name+'.\n\nI need help with: '+needs().join(', ')+'\nMonthly ad budget: '+budget()+(plan?'\nPackage: '+plan:'')+(biz?'\nAbout my business: '+biz:'')+'\n\nReach me at: '+c;
+      document.getElementById('wa-link').href='https://wa.me/8801760140939?text='+encodeURIComponent(msg);
+      document.getElementById('thanks').textContent='Thanks, '+name;
+      show(4);
+    }
+  });
+  back.addEventListener('click',function(){show(cur-1)});
+})();
+</script>
+
+</body>
+</html>
